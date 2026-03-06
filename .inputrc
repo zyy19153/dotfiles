@@ -1,0 +1,53 @@
+# 忽略大小写，进行命令或文件名自动补全
+set completion-ignore-case on
+
+# 按 Tab 键时直接显示所有可能的匹配项（而不需要按两次 Tab）
+set show-all-if-ambiguous on
+
+# 自动为目录名补全时添加斜杠
+set mark-directories on
+
+# 开启菜单补全功能，按多次 Tab 键可以循环选择匹配项
+set menu-complete-display-prefix on
+
+# 禁用终端提示音
+set bell-style none
+
+# 修复多字节字符（如中文）导致的退格键问题
+set convert-meta off
+set output-meta on
+set input-meta on
+
+# 输入命令部分内容后，用上下箭头搜索历史命令（匹配以输入内容开头的记录）
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\C-p": history-search-backward
+"\C-n": history-search-forward
+
+# 开启 Ctrl-R 的反向搜索功能（默认已开启，确保可用）
+"\C-r": reverse-search-history
+
+# 绑定 Ctrl+左箭头 和 Ctrl+右箭头 实现按单词移动光标
+"\e[1;5D": backward-word
+"\e[1;5C": forward-word
+
+# 将 Home 和 End 键绑定为移动到行首和行尾
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[H": beginning-of-line
+"\e[F": end-of-line
+
+# 绑定 Ctrl+U 删除整行内容
+"\C-u": unix-line-discard
+
+# 绑定 Alt+Backspace 删除光标左侧的一个单词
+"\e\C-?": backward-kill-word
+
+# 绑定 Alt+D 删除光标右侧的一个单词
+"\e\C-d": kill-word
+
+# 优化文件路径补全，显示更少的无关信息
+set completion-prefix-display-length 2
+
+# 在输入未完成的模式后，按 Tab 键直接显示所有匹配项
+set show-all-if-unmodified on

@@ -1,0 +1,12 @@
+[user]
+	email = 1915349279@qq.com
+	name = yuanyuan
+[http]
+	sslVerify = true
+[credential "https://git.imooc.com"]
+	provider = generic
+[core]
+	editor = nvim
+	pager = delta
+[safe]
+	directory = D:/JavaSpace/examples/design-pattern

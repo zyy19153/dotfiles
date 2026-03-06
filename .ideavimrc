@@ -1,0 +1,103 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+" 在使用 idea 进行 refactor 的时候保持 vim 的模式
+set idearefactormode=keep
+
+" idea join 就是比较只能，比方说有两行字符串，idea join(normal:J) 就会不仅把两行变一行，还会把两个字符串智能的合成一个
+set ideajoin
+
+" nmap <CR> o<Esc>
+" nmap <S-Enter> O<Esc>
+
+let mapleader = " "
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+
+Plug 'tpope/vim-surround'
+Plug 'vim-scripts/argtextobj.vim'
+Plug 'terryma/vim-multiple-cursors'
+Plug 'preservim/nerdtree'
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
+
+" 基础通用设置
+set clipboard=unnamed
+set ignorecase
+set smartcase
+set relativenumber
+set hlsearch
+
+" ====================== 替换 idea 中的按键 =====================
+" noremap / :action Find<CR>
+" 解放 windows 下的 Ctrl + n 和 Ctrl + Shift + n
+noremap <C-o> :action GotoClass<CR>
+noremap <C-S-o> :action GotoFile<CR>
+noremap <C-g> :action Git.Commit.Stage<CR>
+noremap <C-A-g> :action Git.Commit.And.Push.Executor<CR>
+noremap <C-s> :action FileStructurePopup<CR>
+noremap <A-b> :action GotoSuperMethod<CR>
+noremap <C-q> :action RecentFiles<CR>
+noremap <C-S-q> :action RecentLocations<CR>
+" 将 <C-A-S-p> 映射为打开 Problem
+noremap <C-A-n> :action GotoNextError<CR>
+noremap <C-A-p> :action GotoPreviousError<CR>
+" ====================== 替换 idea 中的按键 =====================
+
+
+noremap H ^
+noremap L $
+noremap q b
+"noremap b q
+"inoremap jj <Esc>
+vnoremap ` <Esc>
+inoremap ` <Esc>
+
+nnoremap <S-Enter> o<Esc>
+noremap Y y$
+"noremap ;
+noremap <C-h> H
+noremap <C-j> 10j
+noremap <C-k> 10k
+noremap <C-l> L
+inoremap <C-h> <left>
+inoremap <C-j> <down>
+inoremap <C-k> <up>
+inoremap <C-l> <right>
+
+" 特别好用的小技巧 (学习 linux 终端上的操作) ============== start ==========================
+inoremap <C-e> <Esc>A
+inoremap <C-a> <Esc>I
+" 特别好用的小技巧 (学习 linux 终端上的操作) ============== end ==========================
+
+nnoremap <leader>v :vs<CR>
+nnoremap <leader>s :sp<CR>
+
+nnoremap <expr> <Esc> (v:hlsearch ? ':nohlsearch<CR>' : "\<Esc>")
+nnoremap b %
+vnoremap b %
