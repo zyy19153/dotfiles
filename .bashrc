@@ -76,4 +76,9 @@ export PATH="/d/zoxide-0.9.8-x86_64-pc-windows-msvc/:$PATH"
 # zoxide 配置
 eval "$(zoxide init bash)"
 
+# 设置 mvn 的编码
 export MAVEN_OPTS="-Dfile.encoding=UTF-8"
+# 设置 Python 的 I/O 默认编码为 UTF-8
+export PYTHONIOENCODING=utf-8
+# 为所有 Java 工具设置默认的文件编码为 UTF-8
+# export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
