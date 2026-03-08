@@ -191,7 +191,7 @@
 ;; emacs自带的 回退：`C-u C-space`
 ;; winner-mode 实现前进后退的功能（类似 vim 的 Ctrl + o/i）
 ;; C-c left/right 回退/前进
-(winner-mode 1)
+;; (winner-mode 1)
 
 ;; undo-tree
 (use-package undo-tree
@@ -237,6 +237,8 @@
   ;; 提交信息窗口用 utf-8
   (magit-commit-show-diff nil))
 
+;; (setq magit-diff-refine-hunk 'all) ;; 显示 word 差异
+
 ;; 然后再加载 magit-delta
 (use-package magit-delta
   :ensure t
@@ -273,22 +275,6 @@
 (global-set-key (kbd "C-,") 'duplicate-line)
 
 (setq ediff-split-window-function 'split-window-horizontally)
-
-;; `M-x list-colors-display` 可查看所有颜色
-(with-eval-after-load 'ediff
- (custom-set-faces
-   '(ediff-current-diff-A ((t (:background "#3a3a3a" :foreground "#ffffff" :weight bold))))
-   '(ediff-current-diff-B ((t (:background "#3a3a3a" :foreground "#ffffff" :weight bold))))
-   '(ediff-current-diff-C ((t (:background "#3a3a3a" :foreground "#ffffff" :weight bold))))
-   '(ediff-fine-diff-A    ((t (:background "#5f0000" :foreground "#ffffff" :weight bold))))
-   '(ediff-fine-diff-B    ((t (:background "#005f00" :foreground "#ffffff" :weight bold))))
-   '(ediff-fine-diff-C    ((t (:background "#00005f" :foreground "#ffffff" :weight bold))))
-   '(ediff-even-diff-A    ((t (:background "#2a2a2a"))))
-   '(ediff-even-diff-B    ((t (:background "#2a2a2a"))))
-   '(ediff-odd-diff-A     ((t (:background "#1a1a1a"))))
-   '(ediff-odd-diff-B     ((t (:background "#1a1a1a"))))
-   )
-)
 
 ;; 可选：把 .git/info/exclude 也当成全局 ignore
 ;; (add-to-list 'magit-git-global-arguments "-c" "core.excludesfile=~/.gitignore_global")
