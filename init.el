@@ -7,6 +7,13 @@
 ;;     capitalize word: M-c 将光标下单词首字母大写，其他字母小写
 ;; word wrap on/off: M-x visual-line-mode
 ;; * C-q 后可以输入不可见字符，在 emacs 中换行符是 C-j
+;; * ctags: `find -type f -name '*.java' | xargs ~/AppData/Local/nvim-data/ctags/ctags -e`
+;; * etags: `find src/ -type f -name '*.java' | etags -`
+
+
+
+
+
 (require 'package)
 (setq package-archives '(("gnu" . "https://mirrors.tuna.tsinghua.edu.cn/elpa/gnu/")
                          ("melpa" .  "https://mirrors.tuna.tsinghua.edu.cn/elpa/melpa/")))
@@ -44,8 +51,6 @@
 (set-buffer-file-coding-system 'utf-8) ;; 编码集设置
 (setq-default indent-tabs-mode nil) ; 使用空格缩进  这个如果不设置，把代码从 emacs 复制出去的时候，格式就会乱
 (setq-default tab-width 4)        ; 设置缩进宽度为4个空格
-(setq display-line-numbers-type 'relative) ;; 设置相对行号
-(global-display-line-numbers-mode t) ;; 开启行号
 
 (when (executable-find "fd")
   (setq ag/command "fd --type f --search-path ./")
@@ -377,8 +382,10 @@
 ;; (global-set-key (kbd "C-c x") 'run-xml-on-region-or-line)
 ;; (global-set-key (kbd "C-c j") 'run-json-on-region-or-line)
 
+;; 开启禁用的功能
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
+(put 'dired-find-alternate-file 'disabled nil)
 
 ;; company
 ;;
@@ -441,9 +448,13 @@
 ;;   (define-key company-active-map (kbd "RET") nil)
 ;;   (define-key company-active-map (kbd "<down>") #'company-select-next)
 ;;   (define-key company-active-map (kbd "<up>") #'company-select-previous))
+
+;; (setq display-line-numbers-type 'relative) ;; 设置相对行号
+;; (global-display-line-numbers-mode t) ;; 开启行号
 (global-display-line-numbers-mode -1)
 (setq require-final-newline nil)
 (setq dired-dwim-target t) ;; 打开并排窗口时，在一个dired中操作时，会智能填另一个buffer的路径
 (setq-default show-trailing-whitespace t) ;; 高亮尾部空格
 (setq kill-whole-line t)          ;; 在行首的时候，按下C-k 会直接删除整行，包含换行符
 (setq tab-bar-show 1)           ;; 大于1个tab时才显示tab
+
