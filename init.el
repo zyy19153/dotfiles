@@ -9,6 +9,8 @@
 ;; * C-q 后可以输入不可见字符，在 emacs 中换行符是 C-j
 ;; * ctags: `find -type f -name '*.java' | xargs ~/AppData/Local/nvim-data/ctags/ctags -e`
 ;; * etags: `find src/ -type f -name '*.java' | etags -`
+;;      `find ./src/ d:/Java/jdk-1.8/src/ -type f -name '*.java' | etags -`
+;;      jdk-1.8 下面有 src.zip，即 jdk 源码：`unzip src.zip -d src` 解压即可
 
 
 
@@ -454,7 +456,8 @@
 (global-display-line-numbers-mode -1)
 (setq require-final-newline nil)
 (setq dired-dwim-target t) ;; 打开并排窗口时，在一个dired中操作时，会智能填另一个buffer的路径
-(setq-default show-trailing-whitespace t) ;; 高亮尾部空格
+;;(setq-default show-trailing-whitespace t) ;; 高亮尾部空格
 (setq kill-whole-line t)          ;; 在行首的时候，按下C-k 会直接删除整行，包含换行符
 (setq tab-bar-show 1)           ;; 大于1个tab时才显示tab
 
+(setq dired-listing-switches "-alh")
