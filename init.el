@@ -469,3 +469,9 @@
 (keymap-set global-map "M-1" 'delete-other-windows)
 (keymap-set global-map "M-2" 'split-window-below)
 (keymap-set global-map "M-3" 'split-window-right)
+
+;; magit 优化速度
+(setq magit-git-executable "D:/Git/Git/bin/git.exe") ;; 不用去path中找
+;; git config --global core.preloadindex true ;; 使用多线程读取和对比索引
+;; git config --global core.fscache true      ;; 开启文件系统缓存
+;; git config --global gc.auto 256            ;; 设置垃圾自动回收阈值，默认6700
