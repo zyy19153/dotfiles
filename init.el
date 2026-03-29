@@ -461,3 +461,11 @@
 (setq tab-bar-show 1)           ;; 大于1个tab时才显示tab
 
 (setq dired-listing-switches "-alh")
+
+;; Bind C-c k globally to the 'kill-buffer command
+(keymap-set global-map "M-k" 'kill-buffer)
+(keymap-set global-map "M-s" 'save-buffer)
+(keymap-set global-map "M-0" 'delete-window)
+(keymap-set global-map "M-1" 'delete-other-windows)
+(keymap-set global-map "M-2" 'split-window-below)
+(keymap-set global-map "M-3" 'split-window-right)
