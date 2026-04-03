@@ -74,17 +74,8 @@
      "5a0ddbd75929d24f5ef34944d78789c6c3421aa943c15218bac791c199fc897d"
      "8363207a952efb78e917230f5a4d3326b2916c63237c1f61d7e5fe07def8d378"
      default))
- '(package-selected-packages
-   '(ace-window all-the-icons-ivy-rich blamer company consult deadgrep
-                embark embark-consult grip-mode gruvbox-theme magit
-                magit-delta marginalia markdown-mode multiple-cursors
-                orderless projectile undo-tree vertico)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+ '(package-selected-packages nil))
+
 
 ;; 基础功能增强
 (use-package vertico
@@ -391,28 +382,6 @@
 
 ;; company
 ;;
-(use-package company
-  :ensure t
-  :init
-  (add-hook 'after-init-hook 'global-company-mode)
-  :config
-  ;; 只需这3个关键设置
-  (setq company-minimum-prefix-length 1)
-;;  (setq company-idle-delay 0.2)               ; 延迟0.2秒后显示补全
-  (setq company-selection-wrap-around t)      ; 循环选择
-  (setq company-tooltip-align-annotations t)  ; 对齐注解
-;;  (setq company-show-numbers t)               ; 显示编号（方便按数字选择）
-  (setq company-require-match nil)            ; 不要求强制匹配
-  (setq company-dabbrev-ignore-case t)
-  (setq company-dabbrev-downcase nil)
-  (setq company-transformers
-        '(company-sort-by-occurrence
-                               ))
-
-  ;; 用TAB补全
-  (define-key company-active-map (kbd "<tab>") #'company-complete-selection)
-  )
-
 ;; ;; 在 init.el 中添加
 ;; (use-package company
 ;;   :ensure t
@@ -475,3 +444,68 @@
 ;; git config --global core.preloadindex true ;; 使用多线程读取和对比索引
 ;; git config --global core.fscache true      ;; 开启文件系统缓存
 ;; git config --global gc.auto 256            ;; 设置垃圾自动回收阈值，默认6700
+
+
+(use-package company
+  :ensure t
+  :init
+  (add-hook 'after-init-hook 'global-company-mode)
+  :config
+  (setq company-minimum-prefix-length 1)         ;; 输入 1 个字段即开始补全
+  (setq company-dabbrev-ignore-case t)           ;; 大小写不敏感
+  (setq company-dabbrev-downcase nil)            ;; 不自动转小写
+  (setq company-transformers                     ;; 补全列表的显示顺序
+        '(company-sort-by-backend-importance     ;;来自 lsp 的补全会被认为比 ompany-dabbrev 更重要，会排在前面
+          company-sort-by-occurrence))           ;; 你之前选择过的补全项会优先显示
+  (setq company-selection-wrap-around t)         ;; 循环选择
+  (setq company-requrie-match nil)             ;; default:t
+  ;;(setq company-idle-delay 0)
+  ;;(setq company-show-numbers 1)
+  (define-key company-active-map (kbd "<tab>") #'company-complete-selection)
+  (define-key company-active-map (kbd "C-n") nil)
+  (define-key company-active-map (kbd "C-p") nil)
+  (define-key company-active-map (kbd "M-n") 'company-select-next)
+  (define-key company-active-map (kbd "M-p") 'company-select-previous)
+  )
+
+;; 禁用 c-electric-colon，使 : 插入为普通字符
+(with-eval-after-load 'cc-mode
+  (define-key c-mode-base-map (kbd ":") 'self-insert-command)
+  )
+
+;; zyy customize keybindings
+(global-set-key (kbd "M-s") 'save-buffer)
+(global-set-key (kbd "M-n") 'forward-paragraph)
+(global-set-key (kbd "M-p") 'backward-paragraph)
+(global-set-key (kbd "M-k") 'ido-kill-buffer)
+(global-set-key (kbd "M-]") 'forward-paragraph)
+(global-set-key (kbd "M-[") 'backward-paragraph)
+(global-set-key (kbd "M-a") 'move-beginning-of-line)
+(global-set-key (kbd "M-e") 'move-end-of-line)
+(global-set-key (kbd "M-0") 'delete-window)
+(global-set-key (kbd "M-1") 'delete-other-windows)
+(global-set-key (kbd "M-2") 'split-window-below)
+(global-set-key (kbd "M-3") 'split-window-right)
+
+(add-hook 'compilation-mode-hook
+          (lambda () (visual-line-mode 1)))
+(add-hook 'java-mode-hook
+          (lambda () (setq show-trailing-whitespace t)))
+
+
+;; 安装 treemacs
+(use-package treemacs
+  :ensure t
+  :defer t
+  :bind
+  (:map global-map
+        ("M-`" . treemacs)
+        ("M-<f1>" . treemacs-find-file) 
+        )
+  :config
+  (treemacs-follow-mode -1)
+  (treemacs-filewatch-mode -1)
+  (treemacs-fringe-indicator-mode -1)
+  (setq treemacs-width-is-initially-locked nil)
+  )
+
