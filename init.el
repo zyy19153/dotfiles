@@ -473,6 +473,28 @@
   (define-key c-mode-base-map (kbd ":") 'self-insert-command)
   )
 
+;; 实现 single directory 的效果
+(with-eval-after-load 'dired
+  (defun my-dired-up-directory-no-new-buffer ()
+    "返回上级目录，并在当前 buffer 中打开（不创建新 buffer）"
+    (interactive)
+    (find-alternate-file ".."))
+
+  (define-key dired-mode-map (kbd "M-p") 'my-dired-up-directory-no-new-buffer)
+
+  (defun my-dired-smart-open ()
+    "智能打开：目录在当前buffer，文件在新buffer"
+    (interactive)
+    (let ((file (dired-get-file-for-visit)))
+      (if (file-directory-p file)
+          (dired-find-alternate-file)  ; 目录：复用当前 buffer
+        (dired-find-file))))            ; 文件：新 buffer
+
+  (define-key dired-mode-map (kbd "RET") 'my-dired-smart-open)
+  (define-key dired-mode-map (kbd "M-n") 'my-dired-smart-open)
+
+  )
+
 ;; zyy customize keybindings
 (global-set-key (kbd "M-s") 'save-buffer)
 (global-set-key (kbd "M-n") 'forward-paragraph)
