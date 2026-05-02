@@ -531,3 +531,4 @@
   (setq treemacs-width-is-initially-locked nil)
   )
 
+(setq compile-command "sh build.sh")
