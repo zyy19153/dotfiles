@@ -295,8 +295,7 @@
 ;; 设置全局编码为 UTF-8
 (setq locale-coding-system 'utf-8)
 (set-terminal-coding-system 'utf-8)
-;;(set-keyboard-coding-system 'utf-8)
-(set-selection-coding-system 'utf-8)
+(set-keyboard-coding-system 'utf-8)
 (prefer-coding-system 'utf-8)
 (set-default-coding-systems 'utf-8)
 ;; (setq default-process-coding-system '(gbk . gbk))
@@ -310,7 +309,9 @@
                 ("fd" . (utf-8 . gbk))
                 ))
 
-(set-clipboard-coding-system 'gbk)
+;;(set-selection-coding-system 'utf-8) 
+;;(set-clipboard-coding-system 'gbk) ;; alias for set-selection-coding-system
+(set-clipboard-coding-system 'utf-16le-dos) ;; solving problem
 
 ;; 抑制 libpng 警告
 (setq libpng-warning nil)
