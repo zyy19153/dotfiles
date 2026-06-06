@@ -311,7 +311,7 @@
 
 ;;(set-selection-coding-system 'utf-8) 
 ;;(set-clipboard-coding-system 'gbk) ;; alias for set-selection-coding-system
-(set-clipboard-coding-system 'utf-16le-dos) ;; solving problem
+(set-clipboard-coding-system 'utf-16le-dos) ;; solving problem, see https://github.com/doomemacs/doomemacs/issues/6398
 
 ;; 抑制 libpng 警告
 (setq libpng-warning nil)
