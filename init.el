@@ -476,12 +476,16 @@
 
 ;; 实现 single directory 的效果
 (with-eval-after-load 'dired
-  (defun my-dired-up-directory-no-new-buffer ()
-    "返回上级目录，并在当前 buffer 中打开（不创建新 buffer）"
+  (defun my-dired-up-directory ()
+    "返回父目录，并把光标定位到刚离开的目录。"
     (interactive)
-    (find-alternate-file ".."))
+    (let ((old-dir (file-name-nondirectory
+                    (directory-file-name default-directory))))
+      (find-alternate-file "..")
+      (dired-goto-file
+       (expand-file-name old-dir default-directory))))
 
-  (define-key dired-mode-map (kbd "M-p") 'my-dired-up-directory-no-new-buffer)
+  (define-key dired-mode-map (kbd "M-p") 'my-dired-up-directory)
 
   (defun my-dired-smart-open ()
     "智能打开：目录在当前buffer，文件在新buffer"
@@ -533,3 +537,5 @@
   )
 
 (setq compile-command "sh build.sh")
+
+(add-hook 'eshell-mode-hook (lambda () (company-mode -1)))
