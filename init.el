@@ -47,6 +47,9 @@
 
 ;; 设置字体
 (set-face-attribute 'default nil :font "Iosevka Term 14")
+;;(set-face-attribute 'default nil :font "Fira Code 14")
+;;(set-face-attribute 'default nil :font "Monaco 14")
+;;(set-face-attribute 'default nil :font "Source Code Pro 14")
 ;;(set-face-attribute 'default nil :font "Comic Sans MS 17")
 (set-fontset-font t 'han (font-spec :family "SimHei"))
 ;;(set-face-attribute 'default nil :font "Iosevka Term" :height 160) ;; 设置字体和大小
@@ -62,20 +65,13 @@
 (require 'use-package)
 (setq use-package-always-ensure t)
 
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(gruvbox-dark-hard))
- '(custom-safe-themes
-   '("d5fd482fcb0fe42e849caba275a01d4925e422963d1cd165565b31d3f4189c87"
-     "51fa6edfd6c8a4defc2681e4c438caf24908854c12ea12a1fbfd4d055a9647a3"
-     "5a0ddbd75929d24f5ef34944d78789c6c3421aa943c15218bac791c199fc897d"
-     "8363207a952efb78e917230f5a4d3326b2916c63237c1f61d7e5fe07def8d378"
-     default))
- '(package-selected-packages nil))
-
+(use-package solarized-theme
+  :ensure t
+  :config
+;;  (load-theme 'solarized-light-high-contrast t)
+  (load-theme 'solarized-dark-high-contrast t)
+  )
+;;(load-theme 'gruvbox-dark-hard t)
 
 ;; 基础功能增强
 (use-package vertico
@@ -539,3 +535,9 @@
 (setq compile-command "sh build.sh")
 
 (add-hook 'eshell-mode-hook (lambda () (company-mode -1)))
+
+(global-set-key (kbd "C-l") (lambda () (interactive) (recenter 0)))
+(global-set-key (kbd "C-S-l") (lambda () (interactive) (recenter -1)))
+
+(global-set-key (kbd "M-{") (lambda () (interactive) (move-to-window-line-top-bottom 0)))
+(global-set-key (kbd "M-}") (lambda () (interactive) (move-to-window-line-top-bottom -1)))
