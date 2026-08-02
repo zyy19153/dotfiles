@@ -12,7 +12,9 @@
 ;;      `find ./src/ d:/Java/jdk-1.8/src/ -type f -name '*.java' | etags -`
 ;;      jdk-1.8 下面有 src.zip，即 jdk 源码：`unzip src.zip -d src` 解压即可
 
-
+;; windows移动文件夹显示：
+;;      操作无法完成，因为其中的文件夹已在另一程序中打开； 如何解决排查
+;;      C-S-Esc(任务管理器) => 性能 -> 资源管理器 => cpu选项 -> 关联的句柄: 这里输入文件[夹]名，进行搜索；
 
 
 
@@ -46,7 +48,7 @@
 (setq mouse-drag-copy-region t) ;; 鼠标拖动选择的内容自动复制
 
 ;; 设置字体
-(set-face-attribute 'default nil :font "Iosevka Term 14")
+(set-face-attribute 'default nil :font "Iosevka Term 18")
 ;;(set-face-attribute 'default nil :font "Fira Code 14")
 ;;(set-face-attribute 'default nil :font "Monaco 14")
 ;;(set-face-attribute 'default nil :font "Source Code Pro 14")
@@ -461,6 +463,8 @@
   (define-key company-active-map (kbd "<tab>") #'company-complete-selection)
   (define-key company-active-map (kbd "C-n") nil)
   (define-key company-active-map (kbd "C-p") nil)
+  ;;(define-key company-active-map (kbd "C-n") 'company-select-next)
+  ;;(define-key company-active-map (kbd "C-p") 'company-select-previous)
   (define-key company-active-map (kbd "M-n") 'company-select-next)
   (define-key company-active-map (kbd "M-p") 'company-select-previous)
   )
@@ -541,3 +545,27 @@
 
 (global-set-key (kbd "M-{") (lambda () (interactive) (move-to-window-line-top-bottom 0)))
 (global-set-key (kbd "M-}") (lambda () (interactive) (move-to-window-line-top-bottom -1)))
+
+(defun my-dired-open-external (&optional arg)
+  "Open marked files, or the file at point, with Windows default application."
+  (interactive "P")
+  (let ((files (if (mouse-event-p last-nonmenu-event)
+                   (save-excursion
+                     (mouse-set-point last-nonmenu-event)
+                     (dired-get-marked-files nil arg))
+                 (dired-get-marked-files nil arg))))
+    (dolist (file files)
+      (w32-shell-execute
+       nil
+       (convert-standard-filename file)))))
+
+(with-eval-after-load 'dired
+  (define-key dired-mode-map
+              (kbd "E")
+              #'my-dired-open-external))
+
+(with-eval-after-load 'markdown-mode
+  (set-face-attribute 'markdown-code-face nil
+                      :family (face-attribute 'default :family))
+  (set-face-attribute 'markdown-inline-code-face nil
+                      :family (face-attribute 'default :family)))
