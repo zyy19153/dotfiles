@@ -221,7 +221,7 @@
 ;;   gitee新建分支 a => Magit: b -> c 输入 origin/a RET 输入新分支名 a RET
 ;;                   => 修改代码后提交
 ;;                   => Magit: S(stash all) -> c -> 写 commit message -> C-c C-c/k(提交/撤销) -> P(push) -> u(origin)
-;;
+;; - 持久化 magit 的配置，比如 l(log)中的 -n 256 改为 255 后，当前会话持久化：C-x s, 永久保存：C-u C-x s
 
 (use-package magit
   :ensure t
@@ -454,10 +454,10 @@
   (setq company-dabbrev-ignore-case t)           ;; 大小写不敏感
   (setq company-dabbrev-downcase nil)            ;; 不自动转小写
   (setq company-transformers                     ;; 补全列表的显示顺序
-        '(company-sort-by-backend-importance     ;;来自 lsp 的补全会被认为比 ompany-dabbrev 更重要，会排在前面
+        '(company-sort-by-backend-importance     ;;来自 lsp 的补全会被认为比 company-dabbrev 更重要，会排在前面
           company-sort-by-occurrence))           ;; 你之前选择过的补全项会优先显示
   (setq company-selection-wrap-around t)         ;; 循环选择
-  (setq company-requrie-match nil)             ;; default:t
+  (setq company-require-match nil)             ;; default:t
   ;;(setq company-idle-delay 0)
   ;;(setq company-show-numbers 1)
   (define-key company-active-map (kbd "<tab>") #'company-complete-selection)
@@ -465,8 +465,8 @@
   (define-key company-active-map (kbd "C-p") nil)
   ;;(define-key company-active-map (kbd "C-n") 'company-select-next)
   ;;(define-key company-active-map (kbd "C-p") 'company-select-previous)
-  (define-key company-active-map (kbd "M-n") 'company-select-next)
-  (define-key company-active-map (kbd "M-p") 'company-select-previous)
+  ;;(define-key company-active-map (kbd "M-n") 'company-select-next)
+  ;;(define-key company-active-map (kbd "M-p") 'company-select-previous)
   )
 
 ;; 禁用 c-electric-colon，使 : 插入为普通字符
