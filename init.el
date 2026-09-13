@@ -11,6 +11,8 @@
 ;; * etags: `find src/ -type f -name '*.java' | etags -`
 ;;      `find ./src/ d:/Java/jdk-1.8/src/ -type f -name '*.java' | etags -`
 ;;      jdk-1.8 下面有 src.zip，即 jdk 源码：`unzip src.zip -d src` 解压即可
+;; * isearch related:
+;;      M-e: isearch-edit-string: 很有用，可以修改 isearch 的 string
 
 ;; windows移动文件夹显示：
 ;;      操作无法完成，因为其中的文件夹已在另一程序中打开； 如何解决排查
@@ -45,7 +47,7 @@
 (delete-selection-mode 1) ;; 让粘贴的内容直接覆盖被选中的内容
 (setq x-select-enable-clipboard t) ;; 启用 emacs 与 系统剪贴板交互
 (setq save-interprogram-paste-before-kill t) ;; 剪切(kill)前先将系统剪贴板的内容保存下来
-(setq mouse-drag-copy-region t) ;; 鼠标拖动选择的内容自动复制
+(setq mouse-drag-copy-region nil) ;; 取消鼠标拖动选择的内容自动复制
 
 ;; 设置字体
 (set-face-attribute 'default nil :font "Iosevka Term 18")
@@ -118,6 +120,7 @@
          ("C-M-l" . consult-imenu)         ; 跳转到当前 buffer 的 symbol
          ("M-y" . consult-yank-pop)        ; 选择性粘贴 kill-ring
          ("C-x b" . consult-buffer)        ; 更好的 buffer 切换
+         ("M-j" . consult-buffer)        ; 更好的 buffer 切换
          ("C-c h" . consult-history)       ; minibuffer 历史
          ;;         ("C-x f" . consult-fd)       ; fd
          ("C-x f" . project-find-file)       ; fd
@@ -127,6 +130,7 @@
   :hook (completion-list-mode . consult-preview-at-point-mode)
   ;;:custom
   ;;(consult-preview-key "M-.") ; 仅在按下 M-. 时预览
+  ;;(consult-async-min-input 1)
   )
 
 ;; emacs 原生如何多光标
@@ -142,6 +146,8 @@
          ("C-S-c C-S-c" . mc/edit-lines)
          ("C->" . mc/mark-next-like-this)
          ("C-<" . mc/mark-previous-like-this)
+         ("C-c n" . mc/unmark-next-like-this)
+         ("C-c p" . mc/unmark-previous-like-this)
          ("C-c C-'" . mc/mark-all-like-this)
          ("C-M->" . mc/skip-to-next-like-this)
          ("C-M-<" . mc/skip-to-previous-like-this)
@@ -450,7 +456,7 @@
   :init
   (add-hook 'after-init-hook 'global-company-mode)
   :config
-  (setq company-minimum-prefix-length 1)         ;; 输入 1 个字段即开始补全
+  (setq company-minimum-prefix-length 3)         ;; 输入 3 个字段即开始补全
   (setq company-dabbrev-ignore-case t)           ;; 大小写不敏感
   (setq company-dabbrev-downcase nil)            ;; 不自动转小写
   (setq company-transformers                     ;; 补全列表的显示顺序
@@ -458,11 +464,12 @@
           company-sort-by-occurrence))           ;; 你之前选择过的补全项会优先显示
   (setq company-selection-wrap-around t)         ;; 循环选择
   (setq company-require-match nil)             ;; default:t
-  ;;(setq company-idle-delay 0)
+  (setq company-idle-delay 0.3)                 ;; default: 0.2
   ;;(setq company-show-numbers 1)
   (define-key company-active-map (kbd "<tab>") #'company-complete-selection)
-  (define-key company-active-map (kbd "C-n") nil)
-  (define-key company-active-map (kbd "C-p") nil)
+  ;;(define-key company-active-map (kbd "<return>") #'company-complete-selection)
+  ;;(define-key company-active-map (kbd "<return>") nil)
+  ;;(define-key company-active-map (kbd "C-p") nil)
   ;;(define-key company-active-map (kbd "C-n") 'company-select-next)
   ;;(define-key company-active-map (kbd "C-p") 'company-select-previous)
   ;;(define-key company-active-map (kbd "M-n") 'company-select-next)
@@ -507,12 +514,14 @@
 (global-set-key (kbd "M-k") 'ido-kill-buffer)
 (global-set-key (kbd "M-]") 'forward-paragraph)
 (global-set-key (kbd "M-[") 'backward-paragraph)
-(global-set-key (kbd "M-a") 'move-beginning-of-line)
-(global-set-key (kbd "M-e") 'move-end-of-line)
+;;(global-set-key (kbd "M-a") 'move-beginning-of-line)
+;;(global-set-key (kbd "M-e") 'move-end-of-line)
 (global-set-key (kbd "M-0") 'delete-window)
 (global-set-key (kbd "M-1") 'delete-other-windows)
 (global-set-key (kbd "M-2") 'split-window-below)
 (global-set-key (kbd "M-3") 'split-window-right)
+(global-set-key (kbd "M-a") 'mark-sexp)
+(global-set-key (kbd "M-e") 'mark-word)
 
 (add-hook 'compilation-mode-hook
           (lambda () (visual-line-mode 1)))
@@ -546,6 +555,15 @@
 (global-set-key (kbd "M-{") (lambda () (interactive) (move-to-window-line-top-bottom 0)))
 (global-set-key (kbd "M-}") (lambda () (interactive) (move-to-window-line-top-bottom -1)))
 
+(unbind-key "C-c C-c" java-mode-map)
+;;(global-set-key (kbd "C-c C-c") (lambda () (interactive) (project-compile)))
+(global-set-key
+ (kbd "C-c C-c")
+ (lambda () (interactive)
+   (if (project-current)
+       (project-compile)
+     (call-interactively #'compile))))
+
 (defun my-dired-open-external (&optional arg)
   "Open marked files, or the file at point, with Windows default application."
   (interactive "P")
@@ -569,3 +587,16 @@
                       :family (face-attribute 'default :family))
   (set-face-attribute 'markdown-inline-code-face nil
                       :family (face-attribute 'default :family)))
+
+(unbind-key "M-q" prog-mode-map)
+(global-set-key
+ (kbd "M-q")
+ (lambda ()
+   (interactive)
+   (if (project-current)
+       (call-interactively #'project-find-file)
+     (call-interactively #'ido-find-file))))
+
+;; dired-create-empty-file
+
+(global-set-key (kbd "S-C-SPC") 'rectangle-mark-mode)
