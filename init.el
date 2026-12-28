@@ -18,7 +18,8 @@
 ;;      操作无法完成，因为其中的文件夹已在另一程序中打开； 如何解决排查
 ;;      C-S-Esc(任务管理器) => 性能 -> 资源管理器 => cpu选项 -> 关联的句柄: 这里输入文件[夹]名，进行搜索；
 
-
+;; revert-buffer
+;; eval-buffer
 
 (require 'package)
 (setq package-archives '(("gnu" . "https://mirrors.tuna.tsinghua.edu.cn/elpa/gnu/")
@@ -47,7 +48,7 @@
 (delete-selection-mode 1) ;; 让粘贴的内容直接覆盖被选中的内容
 (setq x-select-enable-clipboard t) ;; 启用 emacs 与 系统剪贴板交互
 (setq save-interprogram-paste-before-kill t) ;; 剪切(kill)前先将系统剪贴板的内容保存下来
-(setq mouse-drag-copy-region nil) ;; 取消鼠标拖动选择的内容自动复制
+(setq mouse-drag-copy-region nil) ;; 鼠标拖动选择的内容自动复制
 
 ;; 设置字体
 (set-face-attribute 'default nil :font "Iosevka Term 18")
@@ -69,12 +70,12 @@
 (require 'use-package)
 (setq use-package-always-ensure t)
 
-(use-package solarized-theme
-  :ensure t
-  :config
-;;  (load-theme 'solarized-light-high-contrast t)
-  (load-theme 'solarized-dark-high-contrast t)
-  )
+;;(use-package solarized-theme
+;;  :ensure t
+;;  :config
+;;;;  (load-theme 'solarized-light-high-contrast t)
+;;  (load-theme 'solarized-dark-high-contrast t)
+;;  )
 ;;(load-theme 'gruvbox-dark-hard t)
 
 ;; 基础功能增强
@@ -118,7 +119,7 @@
   :bind (
          ;;("C-s" . consult-line)            ; 搜索当前 buffer 中的行
          ("C-M-l" . consult-imenu)         ; 跳转到当前 buffer 的 symbol
-         ("M-y" . consult-yank-pop)        ; 选择性粘贴 kill-ring
+         ;;("M-y" . consult-yank-pop)        ; 选择性粘贴 kill-ring
          ("C-x b" . consult-buffer)        ; 更好的 buffer 切换
          ("M-j" . consult-buffer)        ; 更好的 buffer 切换
          ("C-c h" . consult-history)       ; minibuffer 历史
@@ -267,14 +268,15 @@
   (interactive)
   (let ((column (- (point) (point-at-bol)))
         (line (let ((s (thing-at-point 'line t)))
-              (if s (string-remove-suffix "\n" s) "" ))))
+                (if s (string-remove-suffix "\n" s) "" ))))
     (move-end-of-line 1)
     (newline)
     (insert line)
     (move-beginning-of-line 1)
     (forward-char column)))
 
-(global-set-key (kbd "C-,") 'duplicate-line)
+;;(global-set-key (kbd "C-,") 'duplicate-line)
+(global-set-key (kbd "M-y") 'duplicate-line)
 
 (setq ediff-split-window-function 'split-window-horizontally)
 
@@ -504,6 +506,7 @@
 
   (define-key dired-mode-map (kbd "RET") 'my-dired-smart-open)
   (define-key dired-mode-map (kbd "M-n") 'my-dired-smart-open)
+  (define-key dired-mode-map (kbd "a") 'my-dired-smart-open)
 
   )
 
@@ -525,8 +528,37 @@
 
 (add-hook 'compilation-mode-hook
           (lambda () (visual-line-mode 1)))
-(add-hook 'java-mode-hook
-          (lambda () (setq show-trailing-whitespace t)))
+;;(add-hook 'java-mode-hook
+;;          (lambda () (setq show-trailing-whitespace t)))
+
+
+;; 1. 定义前缀命令和对应的 keymap
+(define-prefix-command 'my-mq-map)
+
+;; 2. 将全局 M-q 绑定到该前缀（会自动覆盖默认的 fill-paragraph）
+(global-set-key (kbd "M-q") 'my-mq-map)
+
+;; 3. 在 M-q 下绑定具体子命令（示例）
+(define-key my-mq-map (kbd "M-e") #'ido-find-file)
+(define-key my-mq-map (kbd "M-d") #'project-find-file)
+(define-key my-mq-map (kbd "q") #'fill-paragraph) ; 建议把原功能放到 M-q q
+(global-set-key (kbd "M-q M-j") 'dired-jump)
+(global-set-key (kbd "M-q M-q") 'exchange-point-and-mark)
+(global-set-key (kbd "M-q SPC") 'rectangle-mark-mode)
+(global-set-key (kbd "M-q 0") 'delete-window)
+(global-set-key (kbd "M-q 1") 'delete-other-windows)
+(global-set-key (kbd "M-q 2") 'split-window-below)
+(global-set-key (kbd "M-q 3") 'split-window-right)
+(global-set-key (kbd "M-q s") 'save-some-buffers)
+;;(global-set-key (kbd "M-q M-c") 'save-buffers-kill-terminal)
+(global-set-key (kbd "M-q M-s") 'project-find-regexp)
+(global-set-key (kbd "M-q g") 'magit-status)
+(global-set-key (kbd "M-q M-w") 'consult-ripgrep)
+;;(global-set-key (kbd "M-q M-=") 'text-scale-adjust)
+;;(global-set-key (kbd "M-q M--") 'text-scale-adjust)
+
+(global-set-key (kbd "C-M-j") 'list-buffers)
+(global-set-key (kbd "C-M-l") 'goto-line)
 
 
 ;; 安装 treemacs
@@ -535,7 +567,9 @@
   :defer t
   :bind
   (:map global-map
-        ("M-`" . treemacs)
+        ;;("M-q `" . treemacs)
+        ("M-q `" . treemacs-select-window)
+        ;;("M-`" . treemacs-select-window)
         ("M-<f1>" . treemacs-find-file) 
         )
   :config
@@ -555,7 +589,7 @@
 (global-set-key (kbd "M-{") (lambda () (interactive) (move-to-window-line-top-bottom 0)))
 (global-set-key (kbd "M-}") (lambda () (interactive) (move-to-window-line-top-bottom -1)))
 
-(unbind-key "C-c C-c" java-mode-map)
+(unbind-key "C-c C-c" prog-mode-map)
 ;;(global-set-key (kbd "C-c C-c") (lambda () (interactive) (project-compile)))
 (global-set-key
  (kbd "C-c C-c")
@@ -589,14 +623,56 @@
                       :family (face-attribute 'default :family)))
 
 (unbind-key "M-q" prog-mode-map)
-(global-set-key
- (kbd "M-q")
- (lambda ()
-   (interactive)
-   (if (project-current)
-       (call-interactively #'project-find-file)
-     (call-interactively #'ido-find-file))))
+;;(global-set-key
+;; (kbd "M-q")
+;; (lambda ()
+;;   (interactive)
+;;   (if (project-current)
+;;       (call-interactively #'project-find-file)
+;;     (call-interactively #'ido-find-file))))
 
 ;; dired-create-empty-file
 
 (global-set-key (kbd "S-C-SPC") 'rectangle-mark-mode)
+
+(unbind-key "C-M-q" emacs-lisp-mode-map)
+(global-set-key (kbd "C-M-q") 'ido-dired)
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages
+   '(blamer clipetty company embark-consult grip-mode gruvbox-theme
+            magit-delta marginalia markdown-mode multiple-cursors
+            orderless solarized-theme treemacs-icons-dired
+            treemacs-magit treemacs-projectile undo-tree vertico)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
+
+(add-to-list 'custom-theme-load-path "~/.emacs.d/manual-packages/theme/")
+
+;; 加载 Naysayer 主题
+(load-theme 'naysayer t)
+(setq window-divider-default-places t) ; 在窗口底部和右侧显示分割线
+(setq window-divider-default-bottom-width 1) ; 设置底部线宽（像素）
+(setq window-divider-default-right-width 1) 
+(window-divider-mode 1) ; 开启全局窗口分割线模式
+
+;; 将 M-z 在键盘输入层面直接“翻译”为内置的取消信号
+(define-key key-translation-map (kbd "M-z") (kbd "C-g"))
+
+(global-set-key (kbd "M-`") 'goto-line)
+(global-set-key (kbd "M-r") 'query-replace)
+(global-set-key (kbd "M-C-r") 'query-replace-regexp)
+
+;; HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout\Scancode Map
+
+;;(setq-default visual-line-fringe-indicators t)
+;;(setq-local visual-line-fringe-indicators t)
+;; 显式指定使用弯曲箭头
+;;(setq-default visual-line-fringe-indicators '(left-curly-arrow right-curly-arrow))
